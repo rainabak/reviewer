@@ -234,7 +234,7 @@ void GildedRose::updateQuality() {
 | Phase 2-2 | updateQuality 분기 재구성 | 0 전체 | ✅ |
 | Phase 2-3 | clampQuality 추출 | 0 전체 | ✅ |
 | Phase 3-1~4 | 전략 패턴 도입 | 0 전체 | ✅ |
-| Phase 4 | Conjured 구현 | 0 + 4 | ⬜ |
+| Phase 4 | Conjured 구현 | 0 + 4 | ✅ |
 
 ---
 
