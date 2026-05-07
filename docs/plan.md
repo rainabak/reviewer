@@ -230,9 +230,9 @@ void GildedRose::updateQuality() {
 | Phase 1-1 | 매직 스트링 → 상수 | 0 전체 | ✅ |
 | Phase 1-2 | `quality - quality` → `0` | 0 전체 | ✅ |
 | Phase 1-3 | quality 조건문 정리 | 0 전체 | ✅ |
-| Phase 2-1 | 유형 판별 함수 추출 | 0 전체 | ⬜ |
-| Phase 2-2 | updateQuality 분기 재구성 | 0 전체 | ⬜ |
-| Phase 2-3 | clampQuality 추출 | 0 전체 | ⬜ |
+| Phase 2-1 | 유형 판별 함수 추출 | 0 전체 | ✅ |
+| Phase 2-2 | updateQuality 분기 재구성 | 0 전체 | ✅ |
+| Phase 2-3 | clampQuality 추출 | 0 전체 | ✅ |
 | Phase 3-1~4 | 전략 패턴 도입 | 0 전체 | ⬜ |
 | Phase 4 | Conjured 구현 | 0 + 4 | ⬜ |
 
