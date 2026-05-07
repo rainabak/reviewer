@@ -7,82 +7,50 @@ static const string AGED_BRIE        = "Aged Brie";
 static const string SULFURAS         = "Sulfuras, Hand of Ragnaros";
 static const string BACKSTAGE_PASSES = "Backstage passes to a TAFKAL80ETC concert";
 
+static bool isAgedBrie(const Item& item)       { return item.name == AGED_BRIE; }
+static bool isSulfuras(const Item& item)        { return item.name == SULFURAS; }
+static bool isBackstagePasses(const Item& item) { return item.name == BACKSTAGE_PASSES; }
+
+static void increaseQuality(Item& item) { if (item.quality < 50) item.quality++; }
+static void decreaseQuality(Item& item) { if (item.quality > 0)  item.quality--; }
+
+static void updateNormalItem(Item& item)
+{
+    decreaseQuality(item);
+    item.sellIn--;
+    if (item.sellIn < 0)
+        decreaseQuality(item);
+}
+
+static void updateAgedBrie(Item& item)
+{
+    increaseQuality(item);
+    item.sellIn--;
+    if (item.sellIn < 0)
+        increaseQuality(item);
+}
+
+static void updateBackstagePasses(Item& item)
+{
+    increaseQuality(item);
+    if (item.sellIn < 11) increaseQuality(item);
+    if (item.sellIn < 6)  increaseQuality(item);
+    item.sellIn--;
+    if (item.sellIn < 0)
+        item.quality = 0;
+}
+
 GildedRose::GildedRose(vector<Item>& items) : items(items)
 {
 }
 
 void GildedRose::updateQuality()
 {
-    for (int i = 0; i < items.size(); i++)
+    for (auto& item : items)
     {
-        if (items[i].name != AGED_BRIE && items[i].name != BACKSTAGE_PASSES)
-        {
-            if (items[i].quality > 0)
-            {
-                if (items[i].name != SULFURAS)
-                {
-                    items[i].quality--;
-                }
-            }
-        }
-        else
-        {
-            if (items[i].quality < 50)
-            {
-                items[i].quality++;
-
-                if (items[i].name == BACKSTAGE_PASSES)
-                {
-                    if (items[i].sellIn < 11)
-                    {
-                        if (items[i].quality < 50)
-                        {
-                            items[i].quality++;
-                        }
-                    }
-
-                    if (items[i].sellIn < 6)
-                    {
-                        if (items[i].quality < 50)
-                        {
-                            items[i].quality++;
-                        }
-                    }
-                }
-            }
-        }
-
-        if (items[i].name != SULFURAS)
-        {
-            items[i].sellIn--;
-        }
-
-        if (items[i].sellIn < 0)
-        {
-            if (items[i].name != AGED_BRIE)
-            {
-                if (items[i].name != BACKSTAGE_PASSES)
-                {
-                    if (items[i].quality > 0)
-                    {
-                        if (items[i].name != SULFURAS)
-                        {
-                            items[i].quality--;
-                        }
-                    }
-                }
-                else
-                {
-                    items[i].quality = 0;
-                }
-            }
-            else
-            {
-                if (items[i].quality < 50)
-                {
-                    items[i].quality++;
-                }
-            }
-        }
+        if      (isSulfuras(item))        { /* 변화 없음 */ }
+        else if (isAgedBrie(item))        { updateAgedBrie(item); }
+        else if (isBackstagePasses(item)) { updateBackstagePasses(item); }
+        else                              { updateNormalItem(item); }
     }
 }
