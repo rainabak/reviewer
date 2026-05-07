@@ -1,43 +1,75 @@
 #include "gilded_rose.h"
+#include <memory>
 
 using std::vector;
 using std::string;
+using std::unique_ptr;
+using std::make_unique;
 
 static const string AGED_BRIE        = "Aged Brie";
 static const string SULFURAS         = "Sulfuras, Hand of Ragnaros";
 static const string BACKSTAGE_PASSES = "Backstage passes to a TAFKAL80ETC concert";
 
-static bool isAgedBrie(const Item& item)       { return item.name == AGED_BRIE; }
-static bool isSulfuras(const Item& item)        { return item.name == SULFURAS; }
-static bool isBackstagePasses(const Item& item) { return item.name == BACKSTAGE_PASSES; }
-
 static void increaseQuality(Item& item) { if (item.quality < 50) item.quality++; }
 static void decreaseQuality(Item& item) { if (item.quality > 0)  item.quality--; }
 
-static void updateNormalItem(Item& item)
+class UpdateStrategy
 {
-    decreaseQuality(item);
-    item.sellIn--;
-    if (item.sellIn < 0)
+public:
+    virtual void update(Item& item) = 0;
+    virtual ~UpdateStrategy() = default;
+};
+
+class SulfurasStrategy : public UpdateStrategy
+{
+public:
+    void update(Item& /*item*/) override {}
+};
+
+class NormalItemStrategy : public UpdateStrategy
+{
+public:
+    void update(Item& item) override
+    {
         decreaseQuality(item);
-}
+        item.sellIn--;
+        if (item.sellIn < 0)
+            decreaseQuality(item);
+    }
+};
 
-static void updateAgedBrie(Item& item)
+class AgedBrieStrategy : public UpdateStrategy
 {
-    increaseQuality(item);
-    item.sellIn--;
-    if (item.sellIn < 0)
+public:
+    void update(Item& item) override
+    {
         increaseQuality(item);
-}
+        item.sellIn--;
+        if (item.sellIn < 0)
+            increaseQuality(item);
+    }
+};
 
-static void updateBackstagePasses(Item& item)
+class BackstagePassesStrategy : public UpdateStrategy
 {
-    increaseQuality(item);
-    if (item.sellIn < 11) increaseQuality(item);
-    if (item.sellIn < 6)  increaseQuality(item);
-    item.sellIn--;
-    if (item.sellIn < 0)
-        item.quality = 0;
+public:
+    void update(Item& item) override
+    {
+        increaseQuality(item);
+        if (item.sellIn < 11) increaseQuality(item);
+        if (item.sellIn < 6)  increaseQuality(item);
+        item.sellIn--;
+        if (item.sellIn < 0)
+            item.quality = 0;
+    }
+};
+
+static unique_ptr<UpdateStrategy> makeStrategy(const Item& item)
+{
+    if (item.name == SULFURAS)         return make_unique<SulfurasStrategy>();
+    if (item.name == AGED_BRIE)        return make_unique<AgedBrieStrategy>();
+    if (item.name == BACKSTAGE_PASSES) return make_unique<BackstagePassesStrategy>();
+    return make_unique<NormalItemStrategy>();
 }
 
 GildedRose::GildedRose(vector<Item>& items) : items(items)
@@ -47,10 +79,5 @@ GildedRose::GildedRose(vector<Item>& items) : items(items)
 void GildedRose::updateQuality()
 {
     for (auto& item : items)
-    {
-        if      (isSulfuras(item))        { /* 변화 없음 */ }
-        else if (isAgedBrie(item))        { updateAgedBrie(item); }
-        else if (isBackstagePasses(item)) { updateBackstagePasses(item); }
-        else                              { updateNormalItem(item); }
-    }
+        makeStrategy(item)->update(item);
 }
