@@ -10,7 +10,12 @@
       "Bash(New-Item -ItemType Directory -Path \"C:\\\\reviewer\\\\Solution1\\\\docs\" -Force)",
       "Bash(Out-Null)",
       "Bash(Write-Host \"done\")",
-      "PowerShell(New-Item *)"
+      "PowerShell(New-Item *)",
+      "PowerShell(cmd /c \"dir C:\\\\ /b\")",
+      "PowerShell(cmd /c \"dir \"\"C:\\\\Program Files\\\\Microsoft Visual Studio\"\" /b 2>&1\")",
+      "PowerShell(cmd /c \"where msbuild 2>&1\")",
+      "PowerShell(cmd /c \"dir \"\"C:\\\\Program Files\\\\Microsoft Visual Studio\"\" /b /s MSBuild.exe 2>&1\" | Select-Object -First 10)",
+      "PowerShell(cmd /c \"dir \"\"C:\\\\Program Files\\\\Microsoft Visual Studio\\\\18\\\\Community\\\\MSBuild\\\\Current\\\\Bin\\\\MSBuild.exe\"\" 2>&1\")"
     ]
   }
 }

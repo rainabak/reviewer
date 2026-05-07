@@ -226,7 +226,7 @@ void GildedRose::updateQuality() {
 
 | 단계 | 작업 | 테스트 | 상태 |
 |------|------|--------|------|
-| Phase 0 | 전체 비즈니스 규칙 테스트 작성 | 신규 | ⬜ |
+| Phase 0 | 전체 비즈니스 규칙 테스트 작성 | 신규 | ✅ |
 | Phase 1-1 | 매직 스트링 → 상수 | 0 전체 | ⬜ |
 | Phase 1-2 | `quality - quality` → `0` | 0 전체 | ⬜ |
 | Phase 1-3 | quality 조건문 정리 | 0 전체 | ⬜ |
