@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(Get-ChildItem -Path \"C:\\\\reviewer\\\\Solution1\" -Recurse -Force)",
+      "Bash(Select-Object -Property FullName, PSIsContainer)",
+      "Bash(Sort-Object FullName)",
+      "PowerShell(ls -Path \"C:\\\\reviewer\\\\Solution1\" -Force | Where-Object {$_.PSIsContainer} | ForEach-Object {Write-Host \"=== $\\($_.Name\\) ===\"; ls -Path $_.FullName -Force})",
+      "PowerShell(head *)",
+      "PowerShell(Get-Item \"C:\\\\reviewer\\\\Solution1\\\\x64\" | ForEach-Object {$_.FullName; ls -Path $_.FullName -Force})",
+      "Bash(New-Item -ItemType Directory -Path \"C:\\\\reviewer\\\\Solution1\\\\docs\" -Force)",
+      "Bash(Out-Null)",
+      "Bash(Write-Host \"done\")",
+      "PowerShell(New-Item *)"
+    ]
+  }
+}

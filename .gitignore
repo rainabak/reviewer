@@ -1,0 +1,21 @@
+# Build output
+x64/
+Win32/
+Debug/
+Release/
+*.exe
+*.pdb
+*.obj
+*.ilk
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.aps
+
+# NuGet packages
+packages/
+
+# Coverage report
+Coverage/
