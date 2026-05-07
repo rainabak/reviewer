@@ -248,6 +248,64 @@ TEST(GildedRoseTest, BackstagePasses_QualityCapAt50_AlreadyMax) {
 }
 
 // ---------------------------------------------------------------------------
+// Conjured Mana Cake
+// ---------------------------------------------------------------------------
+
+TEST(GildedRoseTest, Conjured_QualityDecreasesByTwice) {
+    vector<Item> items;
+    items.emplace_back("Conjured Mana Cake", 10, 20);
+    GildedRose app(items);
+    app.updateQuality();
+    EXPECT_EQ(9, app.items[0].sellIn);
+    EXPECT_EQ(18, app.items[0].quality);
+}
+
+TEST(GildedRoseTest, Conjured_Expired_QualityDecreasesByFour) {
+    vector<Item> items;
+    items.emplace_back("Conjured Mana Cake", 0, 20);
+    GildedRose app(items);
+    app.updateQuality();
+    EXPECT_EQ(-1, app.items[0].sellIn);
+    EXPECT_EQ(16, app.items[0].quality);
+}
+
+TEST(GildedRoseTest, Conjured_Expired_QualityDecreasesByFour2) {
+    vector<Item> items;
+    items.emplace_back("Conjured Mana Cake", -1, 20);
+    GildedRose app(items);
+    app.updateQuality();
+    EXPECT_EQ(-2, app.items[0].sellIn);
+    EXPECT_EQ(16, app.items[0].quality);
+}
+
+TEST(GildedRoseTest, Conjured_QualityNeverNegative_BeforeExpiry) {
+    vector<Item> items;
+    items.emplace_back("Conjured Mana Cake", 5, 1);
+    GildedRose app(items);
+    app.updateQuality();
+    EXPECT_EQ(4, app.items[0].sellIn);
+    EXPECT_EQ(0, app.items[0].quality);
+}
+
+TEST(GildedRoseTest, Conjured_QualityNeverNegative_OnExpiry) {
+    vector<Item> items;
+    items.emplace_back("Conjured Mana Cake", 0, 3);
+    GildedRose app(items);
+    app.updateQuality();
+    EXPECT_EQ(-1, app.items[0].sellIn);
+    EXPECT_EQ(0, app.items[0].quality);
+}
+
+TEST(GildedRoseTest, Conjured_QualityNeverNegative_AlreadyZero) {
+    vector<Item> items;
+    items.emplace_back("Conjured Mana Cake", 5, 0);
+    GildedRose app(items);
+    app.updateQuality();
+    EXPECT_EQ(4, app.items[0].sellIn);
+    EXPECT_EQ(0, app.items[0].quality);
+}
+
+// ---------------------------------------------------------------------------
 // 복수 아이템
 // ---------------------------------------------------------------------------
 
